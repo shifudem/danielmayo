@@ -84,6 +84,68 @@ html[lang="zh-CN"] .eyebrow{letter-spacing:.08em}
 @media(max-width:720px){.hire-grid,.recruiter-profile-grid{grid-template-columns:1fr}.profile-heading{margin-top:3.7rem}.recruiter-profile{min-height:auto}.cv-actions .btn{width:100%}}
 @media(max-width:480px){.hire-grid{border-left:0}.hire-reason{border-left:1px solid var(--line)}.recruiter-cta-actions{flex-direction:column}.recruiter-cta-actions .btn{width:100%}}
 
+/* CYBERSECURITY FOCUS */
+.cybersecurity-section{
+  position:relative;
+  overflow:hidden;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(circle at 90% 8%,rgba(255,158,102,.11),transparent 27rem),
+    radial-gradient(circle at 8% 75%,rgba(116,214,255,.07),transparent 25rem),
+    linear-gradient(180deg,rgba(255,255,255,.02),transparent 55%)
+}
+.cybersecurity-section::before{
+  content:"";
+  position:absolute;
+  width:30rem;height:30rem;
+  right:-16rem;top:16rem;
+  border:1px solid rgba(255,158,102,.08);
+  border-radius:50%;
+  box-shadow:0 0 0 3rem rgba(255,158,102,.025),0 0 0 7rem rgba(255,158,102,.018);
+  pointer-events:none
+}
+.cybersecurity-heading{position:relative}
+.cybersecurity-heading .eyebrow{color:#ffae7b}
+.cybersecurity-banner{
+  position:relative;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:1.25rem;
+  align-items:center;
+  margin-bottom:1rem;
+  padding:1.15rem 1.3rem;
+  border:1px solid rgba(255,158,102,.27);
+  border-radius:20px;
+  background:linear-gradient(100deg,rgba(255,158,102,.09),rgba(255,255,255,.025));
+}
+.cybersecurity-status{display:flex;align-items:center;gap:.6rem;color:#ffd4be;font-size:.86rem}
+.cybersecurity-pulse{width:9px;height:9px;border-radius:50%;background:#ff9e66;box-shadow:0 0 18px rgba(255,158,102,.85)}
+.cybersecurity-banner p{margin:0;color:var(--muted);font-size:.86rem}
+.cybersecurity-actions{display:flex;flex-wrap:wrap;gap:.55rem}
+.cybersecurity-actions .btn{min-height:40px;padding:.58rem .78rem;font-size:.78rem}
+.cybersecurity-actions .btn.primary{color:#1b0e08;background:#ffae7b;box-shadow:0 10px 28px rgba(255,158,102,.15)}
+.cybersecurity-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cybersecurity-card{min-height:235px;padding:1.3rem 1.2rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.018)}
+.cybersecurity-card:hover{background:rgba(255,158,102,.035)}
+.cybersecurity-number{display:inline-block;margin-bottom:2.7rem;color:#ffae7b;font-size:.72rem;font-weight:900;letter-spacing:.1em}
+.cybersecurity-card h3{max-width:300px;font-size:1.18rem}
+.cybersecurity-card p{margin:0;color:var(--muted);font-size:.89rem;line-height:1.58}
+.cyber-model{position:relative;display:grid;grid-template-columns:.33fr 1fr;gap:2rem;margin-top:1rem;padding:1.45rem;border:1px solid var(--line2);border-radius:24px;background:rgba(255,255,255,.028)}
+.cyber-model-heading{display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.cyber-model-heading .eyebrow{margin-top:0;color:#ffae7b}
+.cyber-model-mark{color:rgba(255,174,123,.7);font-size:clamp(1.5rem,3vw,2.8rem);font-weight:950;line-height:.92;letter-spacing:-.06em}
+.cyber-model-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--line)}
+.cyber-model-steps article{min-height:180px;padding:1rem;background:rgba(7,17,29,.88)}
+.cyber-model-steps article>span{display:block;margin-bottom:2.4rem;color:#ffae7b;font-size:.7rem;font-weight:900;letter-spacing:.1em}
+.cyber-model-steps h3{font-size:1rem}
+.cyber-model-steps p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.5}
+.cybersecurity-note{position:relative;display:flex;align-items:center;gap:1rem;margin-top:1rem;padding:1rem 1.15rem;border:1px dashed rgba(255,158,102,.25);border-radius:16px;color:var(--subtle);font-size:.81rem}
+.cybersecurity-note span{color:#ffae7b;font-size:.68rem;font-weight:950;letter-spacing:.1em}
+.cybersecurity-note p{margin:0}
+@media(max-width:980px){.cybersecurity-banner{grid-template-columns:1fr auto}.cybersecurity-banner>p{grid-column:1/-1;grid-row:2}.cybersecurity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cyber-model{grid-template-columns:1fr}.cyber-model-mark{font-size:2rem}.cyber-model-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cybersecurity-banner{grid-template-columns:1fr}.cybersecurity-banner>p{grid-column:auto;grid-row:auto}.cybersecurity-actions{flex-direction:column}.cybersecurity-actions .btn{width:100%}.cybersecurity-grid{grid-template-columns:1fr}.cybersecurity-card{min-height:auto}.cybersecurity-number{margin-bottom:1.4rem}.cyber-model{padding:1.1rem}.cyber-model-steps{grid-template-columns:1fr}.cyber-model-steps article{min-height:auto}.cyber-model-steps article>span{margin-bottom:1rem}.cybersecurity-note{align-items:flex-start;flex-direction:column;gap:.35rem}}
+
 /* GITHUB EVIDENCE V4 */
 .evidence-section{
   border-top:1px solid var(--line);
