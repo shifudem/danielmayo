@@ -5,6 +5,7 @@ import { caseStudies, caseStudyUI } from "../data/case-studies";
 import { recruiterConversion } from "../data/recruiter-conversion";
 import { githubEvidence, githubEvidenceUI } from "../data/github-evidence";
 import { githubShowcase, githubShowcaseUI } from "../data/github-showcase";
+import { cybersecurity } from "../data/cybersecurity";
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -26,6 +27,8 @@ const evidenceUI = githubEvidenceUI[lang];
 const showcase = githubShowcase[lang];
 const showcaseUI = githubShowcaseUI[lang];
 const recruiter = recruiterConversion[lang];
+const cyber = cybersecurity[lang];
+const securityNav = { en: "Cybersecurity", es: "Ciberseguridad", zh: "网络安全" } as const;
 const recruiterMailto = `mailto:mayodanielernesto@gmail.com?subject=${encodeURIComponent(recruiter.mailSubject)}&body=${encodeURIComponent(recruiter.mailBody)}`;
 ---
 <!doctype html>
@@ -54,7 +57,7 @@ const recruiterMailto = `mailto:mayodanielernesto@gmail.com?subject=${encodeURIC
   <div class="container nav">
     <a class="brand" href="#top"><span class="brand-mark">DM</span><span>Daniel Mayo</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#work">{c.nav.work}</a><a href="#evidence">{evidenceUI.nav}</a><a href="#github-showcase">{showcaseUI.nav}</a><a href="#expertise">{c.nav.expertise}</a><a href="#experience">{c.nav.experience}</a><a href="#education">{c.nav.education}</a><a href="#recruiter">{recruiter.nav}</a><a href="#contact">{c.nav.contact}</a>
+      <a href="#work">{c.nav.work}</a><a href="#evidence">{evidenceUI.nav}</a><a href="#github-showcase">{showcaseUI.nav}</a><a href="#expertise">{c.nav.expertise}</a><a href="#cybersecurity">{securityNav[lang]}</a><a href="#experience">{c.nav.experience}</a><a href="#education">{c.nav.education}</a><a href="#recruiter">{recruiter.nav}</a><a href="#contact">{c.nav.contact}</a>
     </nav>
     <nav class="language-switcher" aria-label="Language selector">
       {(["en","es","zh"] as Lang[]).map(code => <a href={hrefs[code]} class:list={{ active: code === lang }} aria-current={code === lang ? "page" : undefined}>{labels[code]}</a>)}
@@ -291,6 +294,52 @@ const recruiterMailto = `mailto:mayodanielernesto@gmail.com?subject=${encodeURIC
 <section id="expertise" class="section">
   <div class="container split-head"><div><p class="eyebrow">{c.expertise.eyebrow}</p><h2>{c.expertise.title}</h2></div><p class="section-copy">{c.expertise.body}</p></div>
   <div class="container expertise-grid">{c.skills.map(([title,body]) => <article><h3>{title}</h3><p>{body}</p></article>)}</div>
+</section>
+
+<section id="cybersecurity" class="section cybersecurity-section">
+  <div class="container split-head cybersecurity-heading">
+    <div>
+      <p class="eyebrow">{cyber.eyebrow}</p>
+      <h2>{cyber.title}</h2>
+    </div>
+    <p class="section-copy">{cyber.body}</p>
+  </div>
+
+  <div class="container cybersecurity-banner">
+    <div class="cybersecurity-status"><span class="cybersecurity-pulse"></span><strong>{cyber.status}</strong></div>
+    <p>{cyber.statusNote}</p>
+    <div class="cybersecurity-actions">
+      <a class="btn primary" href="mailto:mayodanielernesto@gmail.com?subject=Cybersecurity%20opportunity%20-%20Daniel%20Ernesto%20Mayo">{cyber.contact}</a>
+    </div>
+  </div>
+
+  <div class="container cybersecurity-grid">
+    {cyber.domains.map(([number, title, body]) => (
+      <article class="cybersecurity-card">
+        <span class="cybersecurity-number">{number}</span>
+        <h3>{title}</h3>
+        <p>{body}</p>
+      </article>
+    ))}
+  </div>
+
+  <div class="container cyber-model">
+    <div class="cyber-model-heading">
+      <p class="eyebrow">{cyber.operatingModel.label}</p>
+      <div class="cyber-model-mark">SECURITY<br />BY DESIGN</div>
+    </div>
+    <div class="cyber-model-steps">
+      {cyber.operatingModel.steps.map(([number, title, body]) => (
+        <article>
+          <span>{number}</span>
+          <h3>{title}</h3>
+          <p>{body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <div class="container cybersecurity-note"><span>FOCUS</span><p>{cyber.note}</p></div>
 </section>
 
 <section id="experience" class="section experience-section">
